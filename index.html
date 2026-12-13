@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แพนดั๊ก - Panda Duck Café | คาเฟ่สุดอบอุ่นและเบเกอรี่โฮมเมด</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Prompt for friendly rounded Thai/English look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'Kanit', 'sans-serif'],
+                        display: ['Kanit', 'Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FFF8EE',
+                            200: '#F7EBD9',
+                            300: '#EAD5B7',
+                        },
+                        wood: {
+                            400: '#B87D4B',
+                            500: '#8B5A2B',
+                            600: '#6F451E',
+                            700: '#5C3A21',
+                            800: '#3E2514',
+                        },
+                        matcha: {
+                            100: '#EBF4E8',
+                            400: '#76B065',
+                            500: '#5A8F49',
+                            600: '#467338',
+                        },
+                        caramel: {
+                            400: '#F4A236',
+                            500: '#E08A1E',
+                        }
+                    },
+                    boxShadow: {
+                        'wood': '0 6px 0 #5C3A21, 0 10px 20px rgba(92, 58, 33, 0.2)',
+                        'wood-sm': '0 4px 0 #5C3A21, 0 6px 12px rgba(92, 58, 33, 0.15)',
+                        'card': '0 10px 25px -5px rgba(92, 58, 33, 0.08), 0 8px 10px -6px rgba(92, 58, 33, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-100 text-wood-800 antialiased selection:bg-matcha-500 selection:text-white overflow-x-hidden">
+
+    <!-- Top Awning Stripe Accent -->
+    <div class="h-3 w-full bg-[repeating-linear-gradient(90deg,#8B5A2B_0px,#8B5A2B_28px,#FFF8EE_28px,#FFF8EE_56px)] border-b-2 border-wood-700"></div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b-2 border-cream-300 shadow-sm transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-2xl bg-wood-500 border-2 border-wood-700 flex items-center justify-center shadow-wood-sm group-hover:scale-105 transition-transform">
+                        <!-- Mini Panda & Duck Icon SVG -->
+                        <svg viewBox="0 0 64 64" class="w-9 h-9">
+                            <circle cx="22" cy="34" r="14" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                            <circle cx="13" cy="23" r="5" fill="#3E2514"/>
+                            <circle cx="31" cy="23" r="5" fill="#3E2514"/>
+                            <ellipse cx="18" cy="33" rx="3" ry="4" fill="#3E2514"/>
+                            <ellipse cx="26" cy="33" rx="3" ry="4" fill="#3E2514"/>
+                            <circle cx="22" cy="37" r="2" fill="#3E2514"/>
+                            <circle cx="43" cy="36" r="13" fill="#FFFDF9" stroke="#3E2514" stroke-width="3"/>
+                            <path d="M33 25 Q43 18 53 25 Z" fill="#8B5A2B" stroke="#3E2514" stroke-width="2.5"/>
+                            <ellipse cx="43" cy="39" rx="6" ry="3.5" fill="#F4A236" stroke="#3E2514" stroke-width="2"/>
+                            <circle cx="38" cy="33" r="2" fill="#3E2514"/>
+                            <circle cx="48" cy="33" r="2" fill="#3E2514"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-bold text-2xl text-wood-700 tracking-tight">แพนดั๊ก</span>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-matcha-100 text-matcha-600 border border-matcha-400">CAFÉ</span>
+                        </div>
+                        <p class="text-xs font-medium text-wood-500 -mt-1">Panda Duck Café</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-2 lg:gap-4">
+                    <a href="#home" class="px-4 py-2 rounded-xl text-sm font-medium text-wood-700 hover:bg-cream-200 hover:text-wood-800 transition">หน้าแรก <span class="text-xs text-wood-400 block lg:inline">/ Home</span></a>
+                    <a href="#menu" class="px-4 py-2 rounded-xl text-sm font-medium text-wood-700 hover:bg-cream-200 hover:text-wood-800 transition">เมนูแนะนำ <span class="text-xs text-wood-400 block lg:inline">/ Menu</span></a>
+                    <a href="#about" class="px-4 py-2 rounded-xl text-sm font-medium text-wood-700 hover:bg-cream-200 hover:text-wood-800 transition">เกี่ยวกับร้าน <span class="text-xs text-wood-400 block lg:inline">/ About</span></a>
+                    <a href="#contact" class="px-4 py-2 rounded-xl text-sm font-medium text-wood-700 hover:bg-cream-200 hover:text-wood-800 transition">ติดต่อเรา <span class="text-xs text-wood-400 block lg:inline">/ Contact</span></a>
+                </nav>
+
+                <!-- CTA Button & Mobile Menu Trigger -->
+                <div class="flex items-center gap-3">
+                    <a href="#menu" class="hidden sm:inline-flex items-center gap-2 bg-matcha-500 hover:bg-matcha-600 text-white font-medium text-sm px-5 py-2.5 rounded-2xl border-2 border-matcha-600 shadow-sm transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-mug-hot"></i>
+                        <span>ดูเมนูทั้งหมด</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="เปิดเมนู" class="md:hidden p-3 rounded-xl bg-cream-200 text-wood-700 hover:bg-cream-300 transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream-50 border-t border-cream-300 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-wood-700 hover:bg-cream-200">หน้าแรก / Home</a>
+            <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-wood-700 hover:bg-cream-200">เมนูแนะนำ / Menu</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-wood-700 hover:bg-cream-200">เกี่ยวกับร้าน / About</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl font-medium text-wood-700 hover:bg-cream-200">ติดต่อเรา / Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero / Promotional Banner Section -->
+    <section id="home" class="relative pt-8 pb-16 md:pt-12 md:pb-24 overflow-hidden">
+        <!-- Decorative Background Paw Prints & Leaves -->
+        <div class="absolute inset-0 pointer-events-none opacity-20">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="paw-pattern" width="120" height="120" patternUnits="userSpaceOnUse">
+                        <circle cx="30" cy="35" r="7" fill="#B87D4B"/>
+                        <circle cx="20" cy="24" r="3.5" fill="#B87D4B"/>
+                        <circle cx="30" cy="20" r="3.5" fill="#B87D4B"/>
+                        <circle cx="40" cy="24" r="3.5" fill="#B87D4B"/>
+                        <path d="M90 85 Q100 75 105 85 Q95 95 90 85 Z" fill="#5A8F49"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#paw-pattern)"/>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Wooden Cafe Signboard Frame -->
+            <div class="bg-cream-50 rounded-[2.5rem] border-4 border-wood-700 shadow-wood p-6 sm:p-10 md:p-12 relative">
+                
+                <!-- Hanging Coffee Sign (Left Decor) -->
+                <div class="hidden lg:flex flex-col items-center absolute -top-2 left-10">
+                    <div class="w-1 h-8 bg-wood-700"></div>
+                    <div class="w-14 h-14 rounded-full bg-wood-400 border-4 border-wood-700 flex items-center justify-center text-cream-50 shadow-md">
+                        <i class="fa-solid fa-mug-saucer text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- Warm Lantern (Right Decor) -->
+                <div class="hidden lg:flex flex-col items-center absolute -top-2 right-10">
+                    <div class="w-1 h-8 bg-wood-700"></div>
+                    <div class="w-12 h-14 rounded-2xl bg-amber-300 border-4 border-wood-700 flex items-center justify-center text-wood-800 shadow-[0_0_20px_rgba(251,191,36,0.6)]">
+                        <i class="fa-solid fa-lightbulb text-lg"></i>
+                    </div>
+                </div>
+
+                <!-- Top Mascots & Wooden Sign Header -->
+                <div class="flex flex-col items-center text-center">
+                    <!-- Mascots + Wooden Signboard SVG Illustration -->
+                    <div class="w-full max-w-2xl mx-auto mb-4">
+                        <svg viewBox="0 0 600 220" class="w-full h-auto drop-shadow-md">
+                            <!-- Leafy accents behind sign -->
+                            <path d="M195 75 Q175 40 215 45 Q225 70 195 75 Z" fill="#5A8F49" stroke="#3E2514" stroke-width="3"/>
+                            <path d="M405 75 Q425 40 385 45 Q375 70 405 75 Z" fill="#5A8F49" stroke="#3E2514" stroke-width="3"/>
+                            <path d="M110 175 Q75 160 95 140 Q120 150 110 175 Z" fill="#76B065" stroke="#3E2514" stroke-width="3"/>
+                            <path d="M490 175 Q525 160 505 140 Q480 150 490 175 Z" fill="#76B065" stroke="#3E2514" stroke-width="3"/>
+
+                            <!-- PANDA CHEF (Left) -->
+                            <g transform="translate(55, 25)">
+                                <!-- Ears -->
+                                <circle cx="28" cy="52" r="18" fill="#3E2514"/>
+                                <circle cx="112" cy="52" r="18" fill="#3E2514"/>
+                                <!-- Head -->
+                                <ellipse cx="70" cy="95" rx="54" ry="46" fill="#FFFFFF" stroke="#3E2514" stroke-width="4"/>
+                                <!-- Chef Hat -->
+                                <path d="M42 52 C28 45, 32 22, 50 25 C56 12, 82 12, 88 25 C106 22, 110 45, 96 52 Z" fill="#FFFFFF" stroke="#3E2514" stroke-width="3.5"/>
+                                <rect x="44" y="47" width="52" height="10" rx="4" fill="#FFF8EE" stroke="#3E2514" stroke-width="3"/>
+                                <!-- Eye Patches -->
+                                <ellipse cx="48" cy="88" rx="13" ry="16" transform="rotate(-15 48 88)" fill="#3E2514"/>
+                                <ellipse cx="92" cy="88" rx="13" ry="16" transform="rotate(15 92 88)" fill="#3E2514"/>
+                                <!-- Eyes (Left open, Right happy wink) -->
+                                <circle cx="49" cy="86" r="4.5" fill="#FFFFFF"/>
+                                <circle cx="50" cy="85" r="2" fill="#3E2514"/>
+                                <path d="M85 88 Q92 80 99 88" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Rosy Cheeks -->
+                                <ellipse cx="34" cy="104" rx="8" ry="5" fill="#F9A8D4" opacity="0.8"/>
+                                <ellipse cx="106" cy="104" rx="8" ry="5" fill="#F9A8D4" opacity="0.8"/>
+                                <!-- Nose & Happy Mouth -->
+                                <ellipse cx="70" cy="100" rx="6" ry="4" fill="#3E2514"/>
+                                <path d="M62 108 Q70 122 78 108 Z" fill="#F87171" stroke="#3E2514" stroke-width="2.5"/>
+                                <!-- Cute Paws holding the sign -->
+                                <ellipse cx="26" cy="136" rx="15" ry="12" fill="#3E2514"/>
+                                <ellipse cx="114" cy="136" rx="15" ry="12" fill="#3E2514"/>
+                            </g>
+
+                            <!-- DUCK BARISTA (Right) -->
+                            <g transform="translate(405, 25)">
+                                <!-- Head -->
+                                <ellipse cx="70" cy="95" rx="52" ry="45" fill="#FFFFFF" stroke="#3E2514" stroke-width="4"/>
+                                <!-- Brown Barista Cap -->
+                                <path d="M24 72 C24 38, 116 38, 116 72 Z" fill="#8B5A2B" stroke="#3E2514" stroke-width="3.5"/>
+                                <path d="M16 72 Q65 62 118 76 Q65 82 16 72 Z" fill="#6F451E" stroke="#3E2514" stroke-width="3.5"/>
+                                <!-- Mini Coffee Cup icon on hat -->
+                                <rect x="63" y="47" width="14" height="12" rx="2" fill="#FFF8EE"/>
+                                <!-- Eyes (Left cute dot, Right happy wink) -->
+                                <circle cx="48" cy="88" r="5" fill="#3E2514"/>
+                                <circle cx="46" cy="86" r="1.8" fill="#FFFFFF"/>
+                                <path d="M84 88 Q92 80 100 88" fill="none" stroke="#3E2514" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Rosy Cheeks -->
+                                <ellipse cx="33" cy="102" rx="8" ry="5" fill="#F9A8D4" opacity="0.8"/>
+                                <ellipse cx="107" cy="102" rx="8" ry="5" fill="#F9A8D4" opacity="0.8"/>
+                                <!-- Duck Beak -->
+                                <path d="M48 104 Q70 94 92 104 Q96 114 70 116 Q44 114 48 104 Z" fill="#FBBF24" stroke="#3E2514" stroke-width="3"/>
+                                <path d="M53 112 Q70 126 87 112" fill="#F87171" stroke="#3E2514" stroke-width="2.5"/>
+                                <!-- Cute Wings/Hands holding the sign -->
+                                <ellipse cx="24" cy="136" rx="15" ry="12" fill="#FFFFFF" stroke="#3E2514" stroke-width="3.5"/>
+                                <ellipse cx="116" cy="136" rx="15" ry="12" fill="#FFFFFF" stroke="#3E2514" stroke-width="3.5"/>
+                            </g>
+
+                            <!-- WOODEN SIGNBOARD CENTER -->
+                            <g transform="translate(175, 55)">
+                                <rect x="0" y="10" width="250" height="105" rx="28" fill="#D49A6A" stroke="#3E2514" stroke-width="4.5"/>
+                                <rect x="8" y="18" width="234" height="89" rx="22" fill="#E3B083" stroke="#8B5A2B" stroke-width="2"/>
+                                <!-- Paw Print Left -->
+                                <g transform="translate(30, 62) scale(0.85)" fill="#5C3A21">
+                                    <circle cx="0" cy="5" r="9"/>
+                                    <circle cx="-11" cy="-7" r="4.5"/>
+                                    <circle cx="0" cy="-11" r="4.5"/>
+                                    <circle cx="11" cy="-7" r="4.5"/>
+                                </g>
+                                <!-- Paw Print Right -->
+                                <g transform="translate(220, 62) scale(0.85)" fill="#5C3A21">
+                                    <circle cx="0" cy="5" r="9"/>
+                                    <circle cx="-11" cy="-7" r="4.5"/>
+                                    <circle cx="0" cy="-11" r="4.5"/>
+                                    <circle cx="11" cy="-7" r="4.5"/>
+                                </g>
+                                <!-- Thai Title on Wood Sign -->
+                                <text x="125" y="64" text-anchor="middle" font-family="Kanit, sans-serif" font-weight="700" font-size="38" fill="#FBBF24" stroke="#3E2514" stroke-width="6" paint-order="stroke">แพนดั๊ก</text>
+                                <text x="125" y="88" text-anchor="middle" font-family="Prompt, sans-serif" font-weight="600" font-size="14" fill="#3E2514">— Panda Duck Café —</text>
+                                <!-- Coffee Bean Icon -->
+                                <ellipse cx="125" cy="100" rx="6" ry="4" fill="#5C3A21"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-matcha-100 text-matcha-600 font-semibold text-sm border border-matcha-400 mb-4">
+                        <i class="fa-solid fa-sparkles"></i> ยินดีต้อนรับสู่คาเฟ่สุดอบอุ่นของเชฟแพนด้า & บาริสต้าน้องเป็ด
+                    </span>
+
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold text-wood-800 leading-tight mb-4">
+                        เติมความสุขทุกคำกับ <span class="text-wood-500">เครื่องดื่มครันช์</span> & <span class="text-matcha-600">เค้กโฮมเมด</span>
+                    </h1>
+
+                    <p class="max-w-2xl text-wood-600 text-base sm:text-lg mb-8 leading-relaxed">
+                        สัมผัสรสชาติความละมุนของเมนูปั่นซิกเนเจอร์ท็อปปิ้งจัดเต็ม และเค้กครีมสดผลไม้หลากสไตล์ในราคาสุดน่ารัก <strong>เค้กทุกชิ้นเพียง 65.- บาท</strong> ที่ร้าน แพนดั๊ก คาเฟ่
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-wood-500 hover:bg-wood-600 text-white font-semibold text-base px-8 py-4 rounded-2xl border-2 border-wood-700 shadow-wood-sm transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-utensils"></i>
+                            <span>สำรวจเมนูความอร่อย (Explore Menu)</span>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-cream-200 hover:bg-cream-300 text-wood-800 font-semibold text-base px-8 py-4 rounded-2xl border-2 border-wood-400 transition">
+                            <i class="fa-solid fa-location-dot text-matcha-600"></i>
+                            <span>พิกัดร้าน & ติดต่อเรา</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Highlights Strip inside Hero -->
+                <div class="mt-10 pt-8 border-t-2 border-dashed border-cream-300 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300 flex items-center justify-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-matcha-500 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-blender"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-semibold text-wood-800 text-sm">เครื่องดื่มซิกเนเจอร์</p>
+                            <p class="text-xs text-wood-500">เริ่มต้น 120.- วิปครีมนุ่มฟู</p>
+                        </div>
+                    </div>
+                    <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300 flex items-center justify-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-caramel-500 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-semibold text-wood-800 text-sm">เค้กโฮมเมด 6 รสชาติ</p>
+                            <p class="text-xs text-wood-500">ราคาเดียวทุกชิ้น All 65.-</p>
+                        </div>
+                    </div>
+                    <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300 flex items-center justify-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-wood-500 text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div class="text-left">
+                            <p class="font-semibold text-wood-800 text-sm">เปิดบริการทุกวัน</p>
+                            <p class="text-xs text-wood-500">08:00 - 19:00 น. บรรยากาศอบอุ่น</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="py-16 md:py-20 bg-cream-50 border-y-2 border-cream-300 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-wood-500/10 text-wood-600 font-semibold text-xs tracking-wider uppercase mb-2">
+                    PANDA DUCK SIGNATURE MENU
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-wood-800 mb-3">
+                    เมนูแนะนำประจำร้าน <span class="text-wood-500">แพนดั๊ก คาเฟ่</span>
+                </h2>
+                <p class="text-wood-600 text-sm sm:text-base">
+                    เลือกชมเมนูแยกตามประเภท คลิกที่การ์ดเมนูเพื่อดูส่วนผสมและรายละเอียดรสชาติได้เลย!
+                </p>
+            </div>
+
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-10" role="tablist" aria-label="หมวดหมู่เมนู">
+                <button data-category="all" class="filter-btn active-tab px-6 py-3 rounded-2xl font-semibold text-sm sm:text-base transition-all flex items-center gap-2 border-2 bg-wood-500 text-white border-wood-700 shadow-wood-sm">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span>ทั้งหมด (All)</span>
+                    <span class="ml-1 px-2 py-0.5 text-xs rounded-full bg-white/20">10</span>
+                </button>
+                <button data-category="drinks" class="filter-btn px-6 py-3 rounded-2xl font-semibold text-sm sm:text-base transition-all flex items-center gap-2 border-2 bg-cream-100 text-wood-700 border-cream-300 hover:border-wood-400">
+                    <i class="fa-solid fa-cup-straw text-matcha-600"></i>
+                    <span>เครื่องดื่ม (Drinks)</span>
+                    <span class="ml-1 px-2 py-0.5 text-xs rounded-full bg-cream-200 text-wood-700">4</span>
+                </button>
+                <button data-category="bakery" class="filter-btn px-6 py-3 rounded-2xl font-semibold text-sm sm:text-base transition-all flex items-center gap-2 border-2 bg-cream-100 text-wood-700 border-cream-300 hover:border-wood-400">
+                    <i class="fa-solid fa-cheese text-caramel-500"></i>
+                    <span>เบเกอรี่ & เค้ก (Bakery & Cakes)</span>
+                    <span class="ml-1 px-2 py-0.5 text-xs rounded-full bg-cream-200 text-wood-700">6</span>
+                </button>
+            </div>
+
+            <!-- Special Bakery Promo Banner (Shows when All or Bakery is active) -->
+            <div id="cake-promo-banner" class="mb-8 bg-gradient-to-r from-matcha-100 via-cream-100 to-amber-50 border-2 border-matcha-400 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-matcha-500 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-wood-800 text-base sm:text-lg">โปรโมชันเค้กโฮมเมดจากเชฟแพนด้า!</h3>
+                        <p class="text-sm text-wood-600">เค้กครีมสดและชีสเค้กทุกรสชาติ <strong>ราคาเดียวเพียงชิ้นละ 65.- บาท</strong></p>
+                    </div>
+                </div>
+                <span class="px-4 py-1.5 rounded-xl bg-wood-700 text-amber-300 font-display font-bold text-lg tracking-wide shrink-0">
+                    ALL CAKES 65.-
+                </span>
+            </div>
+
+            <!-- Dynamic Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Menu cards will be injected dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Store Highlights Section -->
+    <section id="about" class="py-16 md:py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream-50 rounded-[2.5rem] border-4 border-wood-600 p-6 sm:p-10 md:p-12 shadow-card">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Left Story Visual Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-gradient-to-br from-wood-400 to-wood-600 rounded-3xl p-6 sm:p-8 text-cream-50 border-4 border-wood-800 shadow-wood relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 opacity-15 text-9xl">
+                                <i class="fa-solid fa-paw"></i>
+                            </div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-4">
+                                <i class="fa-solid fa-heart text-pink-300"></i> เรื่องราวของร้านแพนดั๊ก
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold mb-3">
+                                ความลงตัวของเชฟแพนด้า & บาริสต้าน้องเป็ด
+                            </h3>
+                            <p class="text-cream-200 text-sm leading-relaxed mb-6">
+                                "แพนดั๊ก คาเฟ่" เกิดจากความตั้งใจที่อยากสร้างพื้นที่พักผ่อนแสนอบอุ่นสไตล์คาเฟ่ไม้ ตกแต่งด้วยต้นไม้สีเขียวสบายตา พร้อมเสิร์ฟความอร่อยที่พิถีพิถันทุกขั้นตอน
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 bg-wood-800/40 p-3 rounded-2xl">
+                                    <span class="text-2xl">🐼</span>
+                                    <div>
+                                        <p class="font-semibold text-sm">เชฟแพนด้า (Chef Panda)</p>
+                                        <p class="text-xs text-cream-200">ผู้รังสรรค์เค้กครีมสดเนื้อนุ่ม หวานกำลังดี</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 bg-wood-800/40 p-3 rounded-2xl">
+                                    <span class="text-2xl">🦆</span>
+                                    <div>
+                                        <p class="font-semibold text-sm">บาริสต้าน้องเป็ด (Barista Duck)</p>
+                                        <p class="text-xs text-cream-200">ผู้เชี่ยวชาญด้านเครื่องดื่มปั่นครีมชีสและครันช์</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Highlights & Features -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="text-matcha-600 font-semibold text-sm uppercase tracking-wider">WHY PANDA DUCK CAFÉ?</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold text-wood-800 mt-1 mb-4">
+                                บรรยากาศอบอุ่น วัตถุดิบคัดสรร อบสดใหม่ทุกวัน
+                            </h2>
+                            <p class="text-wood-600 leading-relaxed">
+                                ไม่ว่าคุณจะแวะมาจิบเครื่องดื่มเย็นๆ เติมความสดชื่นระหว่างวัน หรือมองหามุมถ่ายรูปน่ารักๆ กับเค้กโฮมเมดชิ้นโปรด แพนดั๊ก คาเฟ่ พร้อมต้อนรับด้วยรอยยิ้มเสมอ
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-5 rounded-2xl bg-cream-100 border-2 border-cream-300">
+                                <div class="w-11 h-11 rounded-xl bg-matcha-100 text-matcha-600 flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-leaf"></i>
+                                </div>
+                                <h4 class="font-bold text-wood-800 mb-1">วัตถุดิบพรีเมียม</h4>
+                                <p class="text-xs sm:text-sm text-wood-600">ใช้ผงมัทฉะแท้ ผลไม้สดตามฤดูกาล และเมล็ดกาแฟคั่วหอมกรุ่น</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-cream-100 border-2 border-cream-300">
+                                <div class="w-11 h-11 rounded-xl bg-amber-100 text-caramel-500 flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-cookie-bite"></i>
+                                </div>
+                                <h4 class="font-bold text-wood-800 mb-1">โฮมเมดอบสดใหม่</h4>
+                                <p class="text-xs sm:text-sm text-wood-600">เค้กทุกชิ้นทำสดใหม่วันต่อวัน เนื้อชิฟฟ่อนนุ่มละลายในปาก</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-cream-100 border-2 border-cream-300">
+                                <div class="w-11 h-11 rounded-xl bg-wood-500/15 text-wood-600 flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-camera-retro"></i>
+                                </div>
+                                <h4 class="font-bold text-wood-800 mb-1">มุมถ่ายรูปสุดคิวท์</h4>
+                                <p class="text-xs sm:text-sm text-wood-600">ตกแต่งสไตล์คาเฟ่ไม้อบอุ่น พร้อมพร็อพน้องแพนด้าและน้องเป็ด</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-cream-100 border-2 border-cream-300">
+                                <div class="w-11 h-11 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl mb-3">
+                                    <i class="fa-solid fa-wifi"></i>
+                                </div>
+                                <h4 class="font-bold text-wood-800 mb-1">Free Wi-Fi & ปลั๊กไฟ</h4>
+                                <p class="text-xs sm:text-sm text-wood-600">นั่งชิลล์ ทำงาน หรืออ่านหนังสือได้อย่างสะดวกสบายตลอดวัน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section (ติดต่อเรา) -->
+    <section id="contact" class="py-16 md:py-20 bg-cream-200/70 border-t-2 border-cream-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-matcha-100 text-matcha-600 font-semibold text-xs tracking-wider uppercase mb-2 border border-matcha-400">
+                    CONTACT & LOCATION
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-wood-800 mb-3">
+                    ติดต่อเรา & แวะมาหากันนะ!
+                </h2>
+                <p class="text-wood-600 text-sm sm:text-base">
+                    สอบถามเส้นทาง จองโต๊ะล่วงหน้า หรือสั่งเค้กปอนด์สำหรับโอกาสพิเศษ ติดต่อทีมงานแพนดั๊กได้ทุกช่องทาง
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Store Contact Details Card -->
+                <div class="lg:col-span-5 bg-cream-50 rounded-3xl border-3 border-wood-600 p-6 sm:p-8 shadow-card space-y-6">
+                    <div class="flex items-center gap-3 border-b-2 border-cream-200 pb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-wood-500 text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-wood-800">แพนดั๊ก - Panda Duck Café</h3>
+                            <p class="text-xs text-matcha-600 font-medium">เปิดให้บริการความอร่อยทุกวัน</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-cream-200 text-wood-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-wood-800">ที่ตั้งร้าน (Address)</p>
+                                <p class="text-wood-600 leading-relaxed">128/9 ถนนมิตรภาพ ซอยสุขใจ (ใกล้สวนสาธารณะ) ต.ในเมือง อ.เมือง จ.นครราชสีมา 30000</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-matcha-100 text-matcha-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-wood-800">เวลาเปิด - ปิด (Opening Hours)</p>
+                                <p class="text-wood-600">เปิดทุกวัน: 08:00 - 19:00 น. (ไม่มีวันหยุด)</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-caramel-500 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-wood-800">เบอร์โทรศัพท์ (Phone)</p>
+                                <a href="tel:0891234567" class="text-wood-600 hover:text-wood-800 font-medium underline decoration-wood-300">089-123-4567</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-green-100 text-green-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-brands fa-line text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-wood-800">Line Official</p>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <span id="line-id-text" class="text-wood-700 font-semibold">@pandaduckcafe</span>
+                                    <button type="button" onclick="copyLineId()" class="text-xs px-2.5 py-1 rounded-lg bg-cream-200 hover:bg-cream-300 text-wood-700 font-medium transition">
+                                        <i class="fa-regular fa-copy mr-1"></i>คัดลอก
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div class="pt-4 border-t-2 border-cream-200">
+                        <p class="text-xs font-semibold text-wood-500 uppercase tracking-wider mb-3">ติดตามโปรโมชันผ่านโซเชียลมีเดีย</p>
+                        <div class="flex items-center gap-3">
+                            <a href="#contact" onclick="showToast('กำลังเปิดหน้า Facebook: Panda Duck Café Official')" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1877F2] hover:opacity-90 text-white text-sm font-medium flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-facebook"></i>
+                                <span>Facebook</span>
+                            </a>
+                            <a href="#contact" onclick="showToast('กำลังเปิดหน้า Instagram: @pandaduck.cafe')" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 hover:opacity-90 text-white text-sm font-medium flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-instagram"></i>
+                                <span>Instagram</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Inquiry Form -->
+                <div class="lg:col-span-7 bg-cream-50 rounded-3xl border-3 border-wood-600 p-6 sm:p-8 shadow-card">
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-wood-800 mb-2">
+                        ส่งข้อความถึงร้าน แพนดั๊ก คาเฟ่
+                    </h3>
+                    <p class="text-sm text-wood-600 mb-6">
+                        มีคำถามเกี่ยวกับเมนู ต้องการจองที่นั่ง หรือสั่งขนมจัดเบรก กรอกข้อมูลด้านล่างได้เลยครับ
+                    </p>
+
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-sm font-medium text-wood-700 mb-1.5">ชื่อของคุณ (Name) <span class="text-red-500">*</span></label>
+                                <input type="text" id="sender-name" required placeholder="เช่น น้องมะลิ" class="w-full px-4 py-3 rounded-xl bg-cream-100 border-2 border-cream-300 focus:border-wood-500 focus:outline-none text-wood-800 placeholder-wood-400 transition">
+                            </div>
+                            <div>
+                                <label for="sender-phone" class="block text-sm font-medium text-wood-700 mb-1.5">เบอร์โทร หรือ Line ID <span class="text-red-500">*</span></label>
+                                <input type="text" id="sender-phone" required placeholder="เช่น 081-xxx-xxxx" class="w-full px-4 py-3 rounded-xl bg-cream-100 border-2 border-cream-300 focus:border-wood-500 focus:outline-none text-wood-800 placeholder-wood-400 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inquiry-topic" class="block text-sm font-medium text-wood-700 mb-1.5">หัวข้อที่ติดต่อ (Topic)</label>
+                            <select id="inquiry-topic" class="w-full px-4 py-3 rounded-xl bg-cream-100 border-2 border-cream-300 focus:border-wood-500 focus:outline-none text-wood-800 transition">
+                                <option value="สอบถามเมนู / โปรโมชัน">สอบถามเมนู / โปรโมชัน</option>
+                                <option value="จองโต๊ะล่วงหน้า">จองโต๊ะล่วงหน้า</option>
+                                <option value="สั่งจองเค้ก / จัดชุดเบรก">สั่งจองเค้ก / จัดชุดเบรก</option>
+                                <option value="ข้อเสนอแนะและติชม">ข้อเสนอแนะและติชม</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-sm font-medium text-wood-700 mb-1.5">ข้อความ (Message) <span class="text-red-500">*</span></label>
+                            <textarea id="sender-message" rows="4" required placeholder="พิมพ์ข้อความที่ต้องการสอบถามเชฟแพนด้าและบาริสต้าน้องเป็ด..." class="w-full px-4 py-3 rounded-xl bg-cream-100 border-2 border-cream-300 focus:border-wood-500 focus:outline-none text-wood-800 placeholder-wood-400 transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-matcha-500 hover:bg-matcha-600 text-white font-semibold text-base border-2 border-matcha-600 shadow-sm transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ส่งข้อความติดต่อร้าน (Send Message)</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-wood-800 text-cream-200 pt-10 pb-8 border-t-4 border-wood-600">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-wood-700">
+                <div class="flex items-center gap-3">
+                    <span class="text-3xl">🐼🦆</span>
+                    <div>
+                        <p class="font-display font-bold text-xl text-cream-50">แพนดั๊ก - Panda Duck Café</p>
+                        <p class="text-xs text-cream-300">Warm Wooden Cafe & Homemade Bakery</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#home" class="hover:text-amber-300 transition">หน้าแรก</a>
+                    <a href="#menu" class="hover:text-amber-300 transition">เมนูแนะนำ</a>
+                    <a href="#about" class="hover:text-amber-300 transition">เกี่ยวกับร้าน</a>
+                    <a href="#contact" class="hover:text-amber-300 transition">ติดต่อเรา</a>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-cream-300 flex flex-col sm:flex-row items-center justify-between gap-2">
+                <p>&copy; 2026 แพนดั๊ก - Panda Duck Café. สงวนลิขสิทธิ์ทั้งหมด (All Rights Reserved).</p>
+                <p>ออกแบบเพื่อการประชาสัมพันธ์ร้านค้าด้วยความรักและกาแฟหอมกรุ่น ☕</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Menu Detail Modal -->
+    <div id="menu-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-wood-900/60 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-cream-50 rounded-[2rem] border-4 border-wood-700 max-w-md w-full overflow-hidden shadow-2xl transform transition-all relative">
+            <!-- Close Button -->
+            <button id="close-modal-btn" aria-label="ปิดหน้าต่าง" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-cream-50/90 hover:bg-cream-200 text-wood-800 border-2 border-wood-400 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Modal Visual Header -->
+            <div id="modal-visual" class="h-56 bg-gradient-to-b from-cream-200 to-cream-100 flex items-center justify-center p-6 border-b-2 border-cream-300 relative">
+                <!-- SVG illustration injected here -->
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span id="modal-category-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-matcha-100 text-matcha-600 border border-matcha-400">
+                        เครื่องดื่ม
+                    </span>
+                    <span id="modal-price" class="font-display font-bold text-2xl text-wood-700">
+                        140.- บาท
+                    </span>
+                </div>
+
+                <h3 id="modal-title" class="font-display font-bold text-2xl text-wood-800 mb-1">
+                    Matcha Caramel Crunch
+                </h3>
+                <p id="modal-thai-subtitle" class="text-sm font-medium text-wood-500 mb-4">
+                    มัทฉะคาราเมลครันช์
+                </p>
+
+                <p id="modal-desc" class="text-wood-700 text-sm leading-relaxed mb-5">
+                    มัทฉะเข้มข้นท็อปด้วยครีมและคาราเมลกรุบกรอบ
+                </p>
+
+                <!-- Ingredients & Flavor Notes -->
+                <div class="bg-cream-100 rounded-2xl p-4 border border-cream-300 mb-6 space-y-2.5">
+                    <div>
+                        <p class="text-xs font-bold text-wood-700 uppercase tracking-wide mb-1">
+                            <i class="fa-solid fa-seedling text-matcha-600 mr-1"></i> ส่วนผสมหลัก (Key Ingredients)
+                        </p>
+                        <p id="modal-ingredients" class="text-xs sm:text-sm text-wood-600">
+                            ผงมัทฉะเกรดพรีเมียม, นมสด, ซอสคาราเมลโฮมเมด, วิปครีม, บิสกิตครันช์กรุบกรอบ
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-cream-300/70">
+                        <p class="text-xs font-bold text-wood-700 uppercase tracking-wide mb-1">
+                            <i class="fa-solid fa-star text-caramel-500 mr-1"></i> จุดเด่นรสชาติ (Flavor Notes)
+                        </p>
+                        <p id="modal-notes" class="text-xs sm:text-sm text-wood-600">
+                            หอมเข้มข้นชาเขียว ตัดกับความหวานหอมของคาราเมลและสัมผัสกรุบกรอบด้านบน
+                        </p>
+                    </div>
+                </div>
+
+                <button id="modal-done-btn" class="w-full py-3 rounded-xl bg-wood-500 hover:bg-wood-600 text-white font-semibold text-sm border-2 border-wood-700 transition">
+                    ปิดหน้าต่างรายละเอียด
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm">
+        <div class="bg-wood-800 text-cream-50 px-5 py-4 rounded-2xl border-2 border-matcha-400 shadow-xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-matcha-500 text-white flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <p id="toast-message" class="text-sm font-medium leading-snug">ดำเนินการเรียบร้อยแล้ว!</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic & Rich Custom Menu Illustrations -->
+    <script>
+        // Menu Dataset matching the exact Panda Duck Café banner items
+        const menuItems = [
+            // DRINKS (4 Items)
+            {
+                id: 1,
+                category: 'drinks',
+                categoryLabel: 'เครื่องดื่ม (Drinks)',
+                name: 'Matcha Caramel Crunch',
+                thaiName: 'มัทฉะ คาราเมล ครันช์',
+                price: 140,
+                badge: 'ขายดีอันดับ 1',
+                description: 'มัทฉะเข้มข้นท็อปด้วยครีมและคาราเมลกรุบกรอบ',
+                ingredients: 'ผงมัทฉะแท้พรีเมียม, นมสดเนื้อนุ่ม, ซอสคาราเมลโฮมเมด, วิปครีมฟู, คาราเมลครันช์กรุบกรอบ',
+                flavorNotes: 'หอมกลิ่นชาเขียวมัทฉะเข้มข้น ผสานซอสคาราเมลหวานหอมและท็อปปิ้งกรุบกรอบเคี้ยวเพลิน',
+                bgGradient: 'from-matcha-100 to-amber-50',
+                svgType: 'matcha-drink'
+            },
+            {
+                id: 2,
+                category: 'drinks',
+                categoryLabel: 'เครื่องดื่ม (Drinks)',
+                name: 'Hazelnut Vanilla Crunch',
+                thaiName: 'เฮเซลนัท วานิลลา ครันช์',
+                price: 130,
+                badge: 'บาริสต้าแนะนำ',
+                description: 'กาแฟหอมกลิ่นเฮเซลนัทและวานิลลา ท็อปครีมและครันช์กรุบกรอบ',
+                ingredients: 'ช็อตเอสเพรสโซ่คั่วกลาง, ไซรัปเฮเซลนัท, วานิลลามาดากัสการ์, นมสด, วิปครีม, อัลมอนด์คาราเมลครันช์',
+                flavorNotes: 'หอมละมุนกลิ่นถั่วเฮเซลนัทและวานิลลา ตัดกับรสกาแฟเข้มกลมกล่อมและครีมเนียนนุ่ม',
+                bgGradient: 'from-amber-100 to-orange-50',
+                svgType: 'hazelnut-drink'
+            },
+            {
+                id: 3,
+                category: 'drinks',
+                categoryLabel: 'เครื่องดื่ม (Drinks)',
+                name: 'Passion Mango Cloud',
+                thaiName: 'แพสชัน แมงโก้ คลาวด์',
+                price: 150,
+                badge: 'สดชื่นซิกเนเจอร์',
+                description: 'เสาวรสและมะม่วงปั่นสดชื่น ท็อปด้วยวิปครีมนุ่มฟู',
+                ingredients: 'เนื้อมะม่วงสุกหวานฉ่ำ, น้ำและเมล็ดเสาวรสสด, วิปครีมนุ่มฟูราวปุยเมฆ, ใบสะระแหน่',
+                flavorNotes: 'เปรี้ยวอมหวานสดชื่นเต็มคำ ได้เคี้ยวเมล็ดเสาวรสกรุบๆ ตัดกับวิปครีมละมุนด้านบน',
+                bgGradient: 'from-yellow-100 to-amber-50',
+                svgType: 'mango-drink'
+            },
+            {
+                id: 4,
+                category: 'drinks',
+                categoryLabel: 'เครื่องดื่ม (Drinks)',
+                name: 'Honey Avocado Berry Cloud',
+                thaiName: 'ฮันนี่ อะโวคาโด เบอร์รี คลาวด์',
+                price: 120,
+                badge: 'สายสุขภาพต้องลอง',
+                description: 'อะโวคาโดน้ำผึ้งปั่นเนียนนุ่ม ท็อปครีมและเบอร์รีรวม',
+                ingredients: 'อะโวคาโดพันธุ์แฮสส์สุกกำลังดี, น้ำผึ้งดอกไม้ป่า, นมสด, วิปครีม, บลูเบอร์รีและมิกซ์เบอร์รี',
+                flavorNotes: 'เนื้อเนียนนุ่มละมุนลิ้น หอมหวานน้ำผึ้งธรรมชาติ เพิ่มความสดใสด้วยเบอร์รีเปรี้ยวอมหวาน',
+                bgGradient: 'from-lime-100 to-emerald-50',
+                svgType: 'avocado-drink'
+            },
+
+            // BAKERY & CAKES (6 Items - All 65.-)
+            {
+                id: 5,
+                category: 'bakery',
+                categoryLabel: 'เบเกอรี่ & เค้ก (Bakery & Cakes)',
+                name: 'Pink Coconut Dream',
+                thaiName: 'พิงค์ โคโคนัท ดรีม',
+                price: 65,
+                badge: 'All 65.-',
+                description: 'เค้กมะพร้าวอ่อนสีชมพูหวานละมุน',
+                ingredients: 'ชิฟฟ่อนวานิลลาและสตรอว์เบอร์รีสีชมพูพาสเทล, ครีมซอสมะพร้าวอ่อนน้ำหอม, เกล็ดมะพร้าวอบกรอบ',
+                flavorNotes: 'หอมกลิ่นมะพร้าวอ่อนแท้ๆ เนื้อเค้กนุ่มฟูสีชมพูหวานละมุน ถ่ายรูปสวยสุดๆ',
+                bgGradient: 'from-pink-100 to-rose-50',
+                svgType: 'pink-cake'
+            },
+            {
+                id: 6,
+                category: 'bakery',
+                categoryLabel: 'เบเกอรี่ & เค้ก (Bakery & Cakes)',
+                name: 'Oreo Cream Cheesecake',
+                thaiName: 'โอรีโอ้ ครีม ชีสเค้ก',
+                price: 65,
+                badge: 'All 65.-',
+                description: 'ชีสเค้กครีมโอรีโอ้เข้มข้น',
+                ingredients: 'ครีมชีสแท้นำเข้า, สปันจ์ช็อกโกแลตเข้มข้น, คุกกี้โอรีโอ้บดและแบบเต็มชิ้น',
+                flavorNotes: 'ครีมชีสเนื้อเนียนเข้มข้นสลับชั้นเค้กช็อกโกแลต โรยหน้าด้วยคุกกี้ครัมเบิลกรุบกรอบ',
+                bgGradient: 'from-stone-200 to-amber-50',
+                svgType: 'oreo-cake'
+            },
+            {
+                id: 7,
+                category: 'bakery',
+                categoryLabel: 'เบเกอรี่ & เค้ก (Bakery & Cakes)',
+                name: 'Kyoho Grape Delight Shine Muscat Dream Cake',
+                thaiName: 'เค้กครีมสดองุ่นเคียวโฮและไชน์มัสแคท',
+                price: 65,
+                badge: 'All 65.-',
+                description: 'เค้กครีมสดองุ่นเคียวโฮและไชน์มัสแคท',
+                ingredients: 'ชิฟฟ่อนชาเขียวอ่อนๆ, วิปครีมนมสดฮอกไกโด, องุ่นไซน์มัสแคทกรอบหวาน, องุ่นเคียวโฮ',
+                flavorNotes: 'องุ่นลูกโตกรอบฉ่ำหวานหอม ตัดกับครีมนมสดเนื้อเบาไม่เลี่ยน',
+                bgGradient: 'from-green-100 to-purple-50',
+                svgType: 'grape-cake'
+            },
+            {
+                id: 8,
+                category: 'bakery',
+                categoryLabel: 'เบเกอรี่ & เค้ก (Bakery & Cakes)',
+                name: 'Mango Paradise Cake',
+                thaiName: 'แมงโก้ พาราไดซ์ เค้ก',
+                price: 65,
+                badge: 'All 65.-',
+                description: 'เค้กมะม่วงสุกหอมหวานซ่อนเปรี้ยว',
+                ingredients: 'ชิฟฟ่อนวานิลลานุ่มฟู, ซอสมะม่วงน้ำดอกไม้สุก, ครีมสด, เนื้อมะม่วงหั่นเต๋าชิ้นโต',
+                flavorNotes: 'หอมหวานฉ่ำเนื้อมะม่วงสุกเต็มคำ ซ่อนความเปรี้ยวนิดๆ จากซอสมะม่วงโฮมเมด',
+                bgGradient: 'from-amber-100 to-yellow-50',
+                svgType: 'mango-cake'
+            },
+            {
+                id: 9,
+                category: 'bakery',
+                categoryLabel: 'เบเกอรี่ & เค้ก (Bakery & Cakes)',
+                name: 'Cherry Blossom Cake',
+                thaiName: 'เชอร์รี บลอสซัม เค้ก',
+                price: 65,
+                badge: 'All 65.-',
+                description: 'เค้กเชอร์รีครีมสดสีสันสดใส',
+                ingredients: 'เค้กวนิลลาสลับชั้นซอสเชอร์รีแดง, ครีมสดเนื้อเนียน, ลูกเชอร์รีเชื่อมเกรดพรีเมียม',
+                flavorNotes: 'หวานอมเปรี้ยวสดชื่นจากซอสเชอร์รีฉ่ำๆ สีสันสดใสน่ารับประทาน',
+                bgGradient: 'from-red-100 to-pink-50',
+                svgType: 'cherry-cake'
+            },
+            {
+                id: 10,
+                category: 'bakery',
+                categoryLabel: 'เบเกอรี่ & เค้ก (Bakery & Cakes)',
+                name: 'Lychee Berry Bliss',
+                thaiName: 'ลิ้นจี่ เบอร์รี บลิส',
+                price: 65,
+                badge: 'All 65.-',
+                description: 'เค้กลิ้นจี่และมิกซ์เบอร์รีหอมหวาน',
+                ingredients: 'ชิฟฟ่อนเบอร์รี, แยมมิกซ์เบอร์รีโฮมเมด, ครีมสดกลิ่นกุหลาบลิ้นจี่, เนื้อลิ้นจี่จักรพรรดิและเบอร์รีสด',
+                flavorNotes: 'หอมหวานละมุนกลิ่นลิ้นจี่ ผสานความเปรี้ยวสดชื่นของมิกซ์เบอร์รีอย่างลงตัว',
+                bgGradient: 'from-purple-100 to-pink-50',
+                svgType: 'lychee-cake'
+            }
+        ];
+
+        // Custom Cute Cartoon SVG Generator for each Menu Item (Matches the banner's art style)
+        function getMenuIllustrationSVG(type) {
+            switch (type) {
+                case 'matcha-drink':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <!-- Wooden Coaster -->
+                        <ellipse cx="90" cy="162" rx="48" ry="10" fill="#B87D4B" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Cup Body -->
+                        <path d="M58 62 L66 154 Q90 162 114 154 L122 62 Z" fill="#E8F5E9" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Matcha & Milk Swirl -->
+                        <path d="M60 72 L67 151 Q90 158 113 151 L120 72 Z" fill="#689F38"/>
+                        <path d="M63 95 Q80 115 95 90 T118 105 L114 148 Q90 155 67 148 Z" fill="#FFF8EE" opacity="0.85"/>
+                        <path d="M65 80 Q90 120 115 85" fill="none" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Whipped Cream & Caramel Crunch Topping -->
+                        <path d="M54 62 C52 44, 72 34, 90 34 C108 34, 128 44, 126 62 Z" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M66 42 C72 24, 108 24, 114 42" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Caramel Drizzle & Crunch Bits -->
+                        <path d="M68 45 Q90 55 112 45" fill="none" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="82" cy="30" r="4" fill="#D97706"/><circle cx="95" cy="28" r="4.5" fill="#B45309"/><circle cx="88" cy="36" r="4" fill="#F59E0B"/>
+                        <!-- Matcha Bowl & Caramel Cubes Accent -->
+                        <path d="M24 142 Q40 165 56 142 Z" fill="#8B5A2B" stroke="#3E2514" stroke-width="2.5"/>
+                        <ellipse cx="40" cy="142" rx="15" ry="5" fill="#5A8F49"/>
+                        <rect x="44" y="152" width="12" height="10" rx="2" fill="#E08A1E" stroke="#3E2514" stroke-width="2"/>
+                    </svg>`;
+
+                case 'hazelnut-drink':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="162" rx="48" ry="10" fill="#B87D4B" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M58 62 L66 154 Q90 162 114 154 L122 62 Z" fill="#D7A87E" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M62 85 Q85 115 118 90 L114 150 Q90 158 67 150 Z" fill="#FFF8EE" opacity="0.8"/>
+                        <path d="M66 75 L72 145 M112 78 L106 145" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+                        <!-- Whipped Cream -->
+                        <path d="M54 62 C52 44, 72 34, 90 34 C108 34, 128 44, 126 62 Z" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M66 42 C72 24, 108 24, 114 42" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <circle cx="84" cy="30" r="4.5" fill="#B45309"/><circle cx="96" cy="32" r="4" fill="#D97706"/>
+                        <!-- Hazelnuts Accent -->
+                        <circle cx="38" cy="150" r="11" fill="#8B5A2B" stroke="#3E2514" stroke-width="2.5"/>
+                        <path d="M29 145 Q38 136 47 145" fill="#D49A6A"/>
+                        <circle cx="54" cy="156" r="9" fill="#6F451E" stroke="#3E2514" stroke-width="2.5"/>
+                    </svg>`;
+
+                case 'mango-drink':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="162" rx="48" ry="10" fill="#B87D4B" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M58 62 L66 154 Q90 162 114 154 L122 62 Z" fill="#FBBF24" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Passionfruit Seeds -->
+                        <circle cx="76" cy="90" r="3" fill="#3E2514"/><circle cx="98" cy="84" r="3" fill="#3E2514"/>
+                        <circle cx="85" cy="112" r="3" fill="#3E2514"/><circle cx="104" cy="118" r="3" fill="#3E2514"/>
+                        <circle cx="78" cy="135" r="3" fill="#3E2514"/><circle cx="95" cy="140" r="3" fill="#3E2514"/>
+                        <!-- Cloud Cream -->
+                        <path d="M54 62 C52 44, 72 34, 90 34 C108 34, 128 44, 126 62 Z" fill="#FFFDF9" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M68 42 C74 26, 106 26, 112 42" fill="#FFFDF9" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M86 26 Q94 18 100 26 Q92 32 86 26 Z" fill="#5A8F49"/>
+                        <!-- Passionfruit & Mango Accent -->
+                        <circle cx="40" cy="148" r="14" fill="#701A75" stroke="#3E2514" stroke-width="2.5"/>
+                        <circle cx="40" cy="148" r="10" fill="#FDE047"/>
+                        <circle cx="38" cy="146" r="2" fill="#3E2514"/><circle cx="43" cy="150" r="2" fill="#3E2514"/>
+                        <ellipse cx="136" cy="150" rx="14" ry="10" fill="#F59E0B" stroke="#3E2514" stroke-width="2.5"/>
+                    </svg>`;
+
+                case 'avocado-drink':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="162" rx="48" ry="10" fill="#B87D4B" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M58 62 L66 154 Q90 162 114 154 L122 62 Z" fill="#BEF264" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M64 85 Q90 110 115 88 L112 145 Q90 154 68 145 Z" fill="#84CC16" opacity="0.55"/>
+                        <!-- Cloud Cream & Berries -->
+                        <path d="M54 62 C52 44, 72 34, 90 34 C108 34, 128 44, 126 62 Z" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <circle cx="80" cy="35" r="5" fill="#312E81"/><circle cx="92" cy="31" r="5.5" fill="#BE123C"/><circle cx="102" cy="36" r="4.5" fill="#1E3A8A"/>
+                        <!-- Avocado & Honey Accent -->
+                        <ellipse cx="38" cy="148" rx="12" ry="16" fill="#365314" stroke="#3E2514" stroke-width="2.5"/>
+                        <ellipse cx="38" cy="148" rx="9" ry="13" fill="#D9F99D"/>
+                        <circle cx="38" cy="151" r="5.5" fill="#78350F"/>
+                        <rect x="126" y="140" width="22" height="22" rx="6" fill="#F59E0B" stroke="#3E2514" stroke-width="2.5"/>
+                    </svg>`;
+
+                case 'pink-cake':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="152" rx="62" ry="13" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Cake Slice Base -->
+                        <path d="M44 92 L132 76 L132 134 L44 146 Z" fill="#FBCFE8" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Cream Layers -->
+                        <path d="M44 110 L132 95 L132 103 L44 118 Z" fill="#FFFDF9"/>
+                        <path d="M44 128 L132 114 L132 122 L44 136 Z" fill="#FFFDF9"/>
+                        <!-- Top Frosting -->
+                        <path d="M42 92 L95 62 L134 76 L44 94 Z" fill="#FDF2F8" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Pink Blossom Flower -->
+                        <circle cx="105" cy="72" r="9" fill="#F472B6" stroke="#3E2514" stroke-width="2"/>
+                        <circle cx="105" cy="72" r="3" fill="#FDE047"/>
+                        <circle cx="62" cy="145" r="7" fill="#F9A8D4" stroke="#3E2514" stroke-width="2"/>
+                    </svg>`;
+
+                case 'oreo-cake':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="152" rx="62" ry="13" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 92 L132 76 L132 134 L44 146 Z" fill="#3E2514" stroke="#1C1917" stroke-width="3"/>
+                        <path d="M44 108 L132 93 L132 103 L44 118 Z" fill="#FFF8EE"/>
+                        <path d="M44 126 L132 112 L132 122 L44 136 Z" fill="#FFF8EE"/>
+                        <path d="M42 92 L95 62 L134 76 L44 94 Z" fill="#FFFDF9" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Oreo Cookie Topping -->
+                        <circle cx="108" cy="64" r="14" fill="#292524" stroke="#1C1917" stroke-width="2.5"/>
+                        <circle cx="108" cy="64" r="9" fill="none" stroke="#78716C" stroke-width="1.5" stroke-dasharray="3 2"/>
+                        <circle cx="72" cy="80" r="3.5" fill="#292524"/><circle cx="84" cy="76" r="4" fill="#292524"/>
+                    </svg>`;
+
+                case 'grape-cake':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="152" rx="62" ry="13" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 92 L132 76 L132 134 L44 146 Z" fill="#D9F99D" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 108 L132 93 L132 103 L44 118 Z" fill="#FFFFFF"/>
+                        <path d="M44 126 L132 112 L132 122 L44 136 Z" fill="#FFFFFF"/>
+                        <path d="M42 92 L95 62 L134 76 L44 94 Z" fill="#FFFDF9" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Green & Purple Grapes -->
+                        <circle cx="75" cy="76" r="8" fill="#84CC16" stroke="#3E2514" stroke-width="2"/>
+                        <circle cx="92" cy="68" r="8.5" fill="#A3E635" stroke="#3E2514" stroke-width="2"/>
+                        <circle cx="108" cy="72" r="8.5" fill="#6B21A8" stroke="#3E2514" stroke-width="2"/>
+                    </svg>`;
+
+                case 'mango-cake':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="152" rx="62" ry="13" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 92 L132 76 L132 134 L44 146 Z" fill="#FDE047" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 108 L132 93 L132 103 L44 118 Z" fill="#FFFBEB"/>
+                        <path d="M44 126 L132 112 L132 122 L44 136 Z" fill="#FFFBEB"/>
+                        <path d="M42 92 L95 62 L134 76 L44 94 Z" fill="#FFFDF9" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Mango Cubes -->
+                        <rect x="74" y="68" width="14" height="12" rx="3" fill="#F59E0B" stroke="#3E2514" stroke-width="2"/>
+                        <rect x="92" y="60" width="15" height="13" rx="3" fill="#FBBF24" stroke="#3E2514" stroke-width="2"/>
+                        <rect x="108" y="66" width="13" height="11" rx="3" fill="#F59E0B" stroke="#3E2514" stroke-width="2"/>
+                    </svg>`;
+
+                case 'cherry-cake':
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="152" rx="62" ry="13" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 92 L132 76 L132 134 L44 146 Z" fill="#FFF1F2" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 108 L132 93 L132 103 L44 118 Z" fill="#E11D48"/>
+                        <path d="M44 126 L132 112 L132 122 L44 136 Z" fill="#E11D48"/>
+                        <path d="M42 92 L95 62 L134 76 L44 94 Z" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Red Cherries -->
+                        <circle cx="76" cy="76" r="8" fill="#DC2626" stroke="#3E2514" stroke-width="2"/>
+                        <circle cx="94" cy="68" r="8.5" fill="#B91C1C" stroke="#3E2514" stroke-width="2"/>
+                        <circle cx="110" cy="72" r="8" fill="#DC2626" stroke="#3E2514" stroke-width="2"/>
+                        <path d="M94 60 Q100 46 108 50" fill="none" stroke="#3E2514" stroke-width="2"/>
+                    </svg>`;
+
+                case 'lychee-cake':
+                default:
+                    return `
+                    <svg viewBox="0 0 180 180" class="w-40 h-40 drop-shadow-md">
+                        <ellipse cx="90" cy="152" rx="62" ry="13" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 92 L132 76 L132 134 L44 146 Z" fill="#F3E8FF" stroke="#3E2514" stroke-width="3"/>
+                        <path d="M44 108 L132 93 L132 103 L44 118 Z" fill="#7E22CE"/>
+                        <path d="M44 126 L132 112 L132 122 L44 136 Z" fill="#9333EA"/>
+                        <path d="M42 92 L95 62 L134 76 L44 94 Z" fill="#FFFFFF" stroke="#3E2514" stroke-width="3"/>
+                        <!-- Lychee & Mixed Berries -->
+                        <circle cx="92" cy="68" r="10" fill="#FFF1F2" stroke="#3E2514" stroke-width="2"/>
+                        <circle cx="92" cy="68" r="4" fill="#9F1239"/>
+                        <circle cx="74" cy="76" r="6" fill="#E11D48" stroke="#3E2514" stroke-width="2"/>
+                        <circle cx="110" cy="73" r="6" fill="#1E3A8A" stroke="#3E2514" stroke-width="2"/>
+                    </svg>`;
+            }
+        }
+
+        // Render Menu Cards
+        const menuGrid = document.getElementById('menu-grid');
+        const cakePromoBanner = document.getElementById('cake-promo-banner');
+
+        function renderMenu(category = 'all') {
+            menuGrid.innerHTML = '';
+
+            // Show or hide the "All Cakes 65.-" banner based on filter
+            if (category === 'drinks') {
+                cakePromoBanner.classList.add('hidden');
+            } else {
+                cakePromoBanner.classList.remove('hidden');
+            }
+
+            const filtered = category === 'all'
+                ? menuItems
+                : menuItems.filter(item => item.category === category);
+
+            filtered.forEach(item => {
+                const card = document.createElement('article');
+                card.className = 'group bg-cream-100 rounded-3xl border-3 border-cream-300 hover:border-wood-500 overflow-hidden shadow-card hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer transform hover:-translate-y-1';
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `ดูรายละเอียดเมนู ${item.name} ราคา ${item.price} บาท`);
+
+                const badgeColor = item.category === 'drinks'
+                    ? 'bg-matcha-500 text-white'
+                    : 'bg-caramel-500 text-white';
+
+                card.innerHTML = `
+                    <!-- Visual Illustration Area -->
+                    <div class="relative h-52 bg-gradient-to-b ${item.bgGradient} flex items-center justify-center p-4 border-b-2 border-cream-300 overflow-hidden">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold ${badgeColor} shadow-sm">
+                            ${item.badge}
+                        </span>
+                        <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-xl bg-wood-700 text-amber-300 font-display font-bold text-base shadow-sm">
+                            ${item.price}.-
+                        </span>
+                        <div class="transform group-hover:scale-110 transition-transform duration-300">
+                            ${getMenuIllustrationSVG(item.svgType)}
+                        </div>
+                    </div>
+
+                    <!-- Card Details -->
+                    <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="text-xs font-semibold text-wood-500 mb-1">${item.thaiName}</p>
+                            <h3 class="font-display font-bold text-xl text-wood-800 group-hover:text-wood-600 transition mb-2 leading-snug">
+                                ${item.name}
+                            </h3>
+                            <p class="text-sm text-wood-600 leading-relaxed mb-4">
+                                ${item.description}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-cream-300 flex items-center justify-between">
+                            <span class="font-display font-bold text-lg text-wood-800">
+                                ${item.price}.- <span class="text-xs font-normal text-wood-500">บาท</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-matcha-600 group-hover:translate-x-1 transition-transform">
+                                ดูส่วนผสม <i class="fa-solid fa-circle-info"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                // Open modal on click or Enter key
+                card.addEventListener('click', () => openMenuModal(item));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openMenuModal(item);
+                    }
+                });
+
+                menuGrid.appendChild(card);
+            });
+        }
+
+        // Filter Tab Button Logic
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styles
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-wood-500', 'text-white', 'border-wood-700', 'shadow-wood-sm');
+                    b.classList.add('bg-cream-100', 'text-wood-700', 'border-cream-300');
+                });
+                // Apply active styles
+                btn.classList.remove('bg-cream-100', 'text-wood-700', 'border-cream-300');
+                btn.classList.add('bg-wood-500', 'text-white', 'border-wood-700', 'shadow-wood-sm');
+
+                const selectedCategory = btn.getAttribute('data-category');
+                renderMenu(selectedCategory);
+            });
+        });
+
+        // Menu Detail Modal Logic
+        const menuModal = document.getElementById('menu-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalDoneBtn = document.getElementById('modal-done-btn');
+
+        function openMenuModal(item) {
+            document.getElementById('modal-visual').innerHTML = getMenuIllustrationSVG(item.svgType);
+            document.getElementById('modal-category-badge').textContent = item.categoryLabel;
+            document.getElementById('modal-price').textContent = `${item.price}.- บาท`;
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-thai-subtitle').textContent = item.thaiName;
+            document.getElementById('modal-desc').textContent = item.description;
+            document.getElementById('modal-ingredients').textContent = item.ingredients;
+            document.getElementById('modal-notes').textContent = item.flavorNotes;
+
+            menuModal.classList.remove('hidden');
+            menuModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenuModal() {
+            menuModal.classList.add('hidden');
+            menuModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeMenuModal);
+        modalDoneBtn.addEventListener('click', closeMenuModal);
+        menuModal.addEventListener('click', (e) => {
+            if (e.target === menuModal) closeMenuModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !menuModal.classList.contains('hidden')) {
+                closeMenuModal();
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Toast Notification Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3800);
+        }
+
+        // Copy Line ID using document.execCommand('copy') for iframe compatibility
+        function copyLineId() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '@pandaduckcafe';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('คัดลอก Line ID: @pandaduckcafe เรียบร้อยแล้ว!');
+            } catch (err) {
+                showToast('Line ID ของร้านคือ @pandaduckcafe');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Contact Form Submission Handler
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            showToast(`ขอบคุณคุณ ${name}! ร้านแพนดั๊กได้รับข้อความเรียบร้อยแล้วครับ 🐼🦆`);
+            contactForm.reset();
+        });
+
+        // Initial Render on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu('all');
+        });
+    </script>
+</body>
+</html>
